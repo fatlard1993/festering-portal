@@ -418,6 +418,12 @@ public class SpreadingAlgorithm {
     private static boolean transformWaterToLava(ServerLevel world, BlockPos waterPos) {
         if (!FesteringConfig.TRANSFORM_WATER_TO_LAVA) return false;
 
+        // The pool's walls and the fire check reach past the water's own chunk; at a chunk edge
+        // that would drag the neighbour in on the tick thread. It stays water until both are here.
+        if (!world.hasChunksAt(waterPos.offset(-LAVA_REACH, 0, -LAVA_REACH), waterPos.offset(LAVA_REACH, 0, LAVA_REACH))) {
+            return false;
+        }
+
         RandomSource random = world.getRandom();
 
         BlockState above = world.getBlockState(waterPos.above());
