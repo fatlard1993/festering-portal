@@ -54,8 +54,8 @@ public final class PortalSites {
 
 		PENDING.removeIf(site -> {
 			if (site.dimension() != world.dimension()) return false;
-			BlockPos probe = new BlockPos(site.x(), world.getSeaLevel(), site.z());
-			if (!world.isLoaded(probe)) return false;
+			// The whole footprint, which can straddle a chunk edge: three blocks east of the corner.
+			if (!world.hasChunksAt(site.x(), site.z(), site.x() + 3, site.z())) return false;
 
 			build(world, site.x(), site.z());
 			return true;

@@ -94,6 +94,8 @@ public class FinishTheFrameQuest extends VillagerQuest {
 		if (!this.sited) return false;
 		if (!(player.level() instanceof ServerLevel world)) return false;
 
+		// Before the heightmap read in interior(), which would load the site's chunk to answer.
+		if (!world.hasChunkAt(this.siteX, this.siteZ)) return false;
 		BlockPos interior = PortalSites.interior(world, this.siteX, this.siteZ);
 		if (!world.isLoaded(interior)) return false;
 
