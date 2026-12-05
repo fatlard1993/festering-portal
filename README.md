@@ -21,7 +21,7 @@ A Fabric mod that makes nether portals built with **Crying Obsidian** spread net
 - **State-Preserving Swaps**: Every swap keeps the properties the old and new block share (facing, half, axis, lit, connections), so stairs, doors, torches and panes stay put
 - **Maturation System**: Nether blocks evolve over time - netherrack becomes nylium, magma blocks melt into lava
 - **Depth Limit**: Corruption only spreads near the surface (configurable depth)
-- **Entity Trigger**: Entities arriving through a portal within 10 blocks of a festering portal trigger a corruption burst (at most once every 5 seconds)
+- **Entity Trigger**: Entities arriving through a portal within 10 blocks of a festering portal trigger a burst of 5 corrupted blocks per crying obsidian (at most once every 5 seconds)
 - **Overworld Only**: Only portals lit in the overworld fester
 
 ## Learning It
@@ -35,7 +35,7 @@ They are not being generous with the materials. Four stones and exactly one of t
 ## Usage
 
 1. Build a nether portal frame using **Crying Obsidian** (regular obsidian corners are fine)
-2. Light the portal with Flint and Steel
+2. Light the portal with Flint and Steel. Whoever lights it, standing within 8 blocks, earns **It Spreads**
 3. Watch as the nether corruption slowly spreads outward
 4. The more Crying Obsidian in the frame, the further the corruption will spread
 
