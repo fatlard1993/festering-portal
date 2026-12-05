@@ -23,22 +23,52 @@ public class FesteringConfig {
     public static boolean TRANSFORM_WATER_TO_LAVA = true;
     public static int MAX_PORTALS_PER_TICK = 10;
 
+    /**
+     * The file is there and could not be read: the mod runs on its defaults, and nothing is written
+     * over the file until it reads again.
+     */
+    private static boolean unreadable;
+
     public static void load() {
-        if (Files.exists(CONFIG_PATH)) {
+        // "Not known to be missing" rather than "known to be there": reading it is what finds out
+        // whether a file the game may not look at can be read.
+        if (!Files.notExists(CONFIG_PATH)) {
             try {
                 String json = Files.readString(CONFIG_PATH);
                 ConfigData data = GSON.fromJson(json, ConfigData.class);
-                if (data != null) {
-                    data.applyTo();
-                }
+                // An empty file reads as null: emptied by hand, and what it held is not known.
+                if (data == null) throw new IOException("it is empty");
+                data.applyTo();
+                unreadable = false;
             } catch (Exception e) {
-                FesteringPortal.LOGGER.warn("Failed to read config, using defaults: {}", e.getMessage());
+                unreadable(e);
+                return;
             }
         }
         save();
     }
 
+    /**
+     * A file that will not read. Saving the defaults over it lost every setting in it to one typo;
+     * now it is copied aside to {@code .bad}, left where it is, and the defaults are kept in memory.
+     */
+    private static void unreadable(Exception why) {
+        unreadable = true;
+        Path aside = CONFIG_PATH.resolveSibling(CONFIG_PATH.getFileName() + ".bad");
+        try {
+            Files.copy(CONFIG_PATH, aside, StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException | RuntimeException e) {
+            FesteringPortal.LOGGER.error("Could not copy {} aside to {}: {}", CONFIG_PATH, aside, e.toString());
+        }
+        FesteringPortal.LOGGER.error("{} could not be read ({}). Running on the defaults; nothing will be written over"
+            + " the file. Fix it and restart to have it back; a copy is at {}", CONFIG_PATH, why.toString(), aside);
+    }
+
     public static void save() {
+        if (unreadable) {
+            FesteringPortal.LOGGER.error("Not saving: {} could not be read, and saving would write over it. Fix it and restart", CONFIG_PATH);
+            return;
+        }
         ConfigData data = new ConfigData();
         data.readFrom();
         try {
