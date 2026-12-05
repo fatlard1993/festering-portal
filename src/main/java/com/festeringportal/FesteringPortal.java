@@ -88,8 +88,9 @@ public class FesteringPortal implements ModInitializer {
 
             if (distSq <= 100) {
                 long currentTick = world.getGameTime();
+                // Still cooling down: another festering portal in reach may be ready.
                 if (currentTick - portal.lastBurstTick < 100) {
-                    break;
+                    continue;
                 }
                 portal.lastBurstTick = currentTick;
 
