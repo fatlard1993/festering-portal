@@ -3,6 +3,7 @@ package com.festeringportal.config;
 import com.festeringportal.FesteringPortal;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.nio.file.AtomicMoveNotSupportedException;
@@ -13,7 +14,9 @@ import java.nio.file.StandardCopyOption;
 public class FesteringConfig {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path CONFIG_PATH = Path.of("config", "festeringportal.json");
+    // The loader's config folder, not one relative to wherever the process started: the same
+    // folder when the game is started from its own directory, and the right one when it is not.
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("festeringportal.json");
 
     public static int SPREAD_INTERVAL_TICKS = 60;
     public static int RADIUS_PER_CRYING_OBSIDIAN = 64;
