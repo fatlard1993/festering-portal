@@ -26,7 +26,8 @@ public class FesteringPortal implements ModInitializer {
         if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("village-quests-justfatlard")) {
             com.festeringportal.integration.PortalQuestRegistration.register();
 
-            // Half-built frames wait here for their chunk. Never during chunk
+            // Half-built frames wait here for their chunk, written down in the world's
+            // saved data so a restart does not lose them. Never during chunk
             // loading: placing blocks in a chunk that is still arriving waits on
             // the thread doing the arriving.
             net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(server -> {
@@ -35,7 +36,6 @@ public class FesteringPortal implements ModInitializer {
                     com.festeringportal.quest.PortalSites.tick(level);
                 }
             });
-            ServerLifecycleEvents.SERVER_STOPPED.register(server -> com.festeringportal.quest.PortalSites.clear());
         }
 
         FesteringConfig.load();

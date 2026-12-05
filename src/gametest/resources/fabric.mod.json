@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"com.festeringportal.gametest.SmokeTest",
-			"com.festeringportal.gametest.ArrivalChecksEveryPortal"
+			"com.festeringportal.gametest.ArrivalChecksEveryPortal",
+			"com.festeringportal.gametest.PendingFramesTest"
 		]
 	},
 	"depends": {

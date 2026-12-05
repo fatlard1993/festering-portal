@@ -1,13 +1,20 @@
 package com.festeringportal.quest;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
 
 /**
  * Half-finished frames waiting for their chunk to exist.
@@ -20,13 +27,49 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * <p>So the site is written down and built later, on an ordinary tick, once the
  * world has that chunk for its own reasons. The player walks toward it and finds
  * it standing, which is also the fiction: somebody else built this a while ago.
+ *
+ * <p>Written down in the world's own saved data, not in memory: the player was
+ * handed the stones to finish it, and a restart before they walked out there
+ * used to leave them looking for a frame that would never be built.
  */
 public final class PortalSites {
 	private PortalSites() {}
 
-	private record Pending(ResourceKey<Level> dimension, int x, int z) {}
+	public record Site(ResourceKey<Level> dimension, int x, int z) {
+		static final Codec<Site> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(Site::dimension),
+			Codec.INT.fieldOf("x").forGetter(Site::x),
+			Codec.INT.fieldOf("z").forGetter(Site::z)
+		).apply(instance, Site::new));
+	}
 
-	private static final List<Pending> PENDING = new ArrayList<>();
+	/** The sites still waiting, kept with the overworld's saved data. */
+	public static final class State extends SavedData {
+		static final Codec<State> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			Site.CODEC.listOf().optionalFieldOf("pending", List.of()).forGetter(state -> List.copyOf(state.pending))
+		).apply(instance, State::new));
+
+		static final SavedDataType<State> TYPE = new SavedDataType<>(
+			Identifier.fromNamespaceAndPath("festeringportal", "pending_frames"),
+			State::new,
+			CODEC,
+			null
+		);
+
+		private final List<Site> pending;
+
+		State() {
+			this(List.of());
+		}
+
+		private State(List<Site> pending) {
+			this.pending = new ArrayList<>(pending);
+		}
+	}
+
+	private static State state(MinecraftServer server) {
+		return server.overworld().getDataStorage().computeIfAbsent(State.TYPE);
+	}
 
 	/** Frame footprint: a 4x5 portal with the corners left out, ten blocks in all. */
 	private static final int[][] FRAME = {
@@ -39,27 +82,31 @@ public final class PortalSites {
 	/** The half the cleric managed: one upright, the sill, and a start on the lintel. */
 	private static final int PLACED_BY_CLERIC = 6;
 
-	public static synchronized void expect(ResourceKey<Level> dimension, int x, int z) {
-		PENDING.add(new Pending(dimension, x, z));
+	public static void expect(MinecraftServer server, ResourceKey<Level> dimension, int x, int z) {
+		State state = state(server);
+		state.pending.add(new Site(dimension, x, z));
+		state.setDirty();
 	}
 
-	/** The list belongs to one running world; a singleplayer world opened next must not inherit it. */
-	public static synchronized void clear() {
-		PENDING.clear();
+	/** The sites still waiting to be built, for the tests. */
+	public static List<Site> pending(MinecraftServer server) {
+		return List.copyOf(state(server).pending);
 	}
 
-	/** Called from the mod's own tick. Builds any site whose chunk has turned up. */
-	public static synchronized void tick(ServerLevel world) {
-		if (PENDING.isEmpty()) return;
+	/** Called from the mod's own tick, on the server thread. Builds any site whose chunk has turned up. */
+	public static void tick(ServerLevel world) {
+		State state = state(world.getServer());
+		if (state.pending.isEmpty()) return;
 
-		PENDING.removeIf(site -> {
-			if (site.dimension() != world.dimension()) return false;
+		boolean built = state.pending.removeIf(site -> {
+			if (!site.dimension().equals(world.dimension())) return false;
 			// The whole footprint, which can straddle a chunk edge: three blocks east of the corner.
 			if (!world.hasChunksAt(site.x(), site.z(), site.x() + 3, site.z())) return false;
 
 			build(world, site.x(), site.z());
 			return true;
 		});
+		if (built) state.setDirty();
 	}
 
 	private static void build(ServerLevel world, int x, int z) {
