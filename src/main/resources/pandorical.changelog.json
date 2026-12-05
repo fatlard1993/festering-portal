@@ -4,6 +4,11 @@
 		"Each crying obsidian block in the frame buys another 64 blocks of radius, so how far it goes is up to you."
 	],
 	"versions": {
+		"1.2.8": [
+			"Water at the edge of a loaded chunk waits to turn to lava until the chunk beside it is loaded, instead of loading it on the spot.",
+			"Checking on the cleric's frame never loads the chunk it stands in, and the frame is built only once every chunk it stands across is loaded.",
+			"A mod menu icon: a crying obsidian portal on grass gone to crimson nylium and netherrack around it, the netherrack creeping out into the field."
+		],
 		"1.2.7": [
 			"Describes itself in one short line of what it adds."
 		],
