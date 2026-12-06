@@ -4,6 +4,15 @@
 		"Each crying obsidian block in the frame buys another 64 blocks of radius, so how far it goes is up to you."
 	],
 	"versions": {
+		"1.2.9": [
+			"An arrival beside a festering portal still cooling down bursts another ready one in reach.",
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+			"A cleric's half-built frame still waiting for its chunk is no longer forgotten when the server restarts.",
+			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
+			"The stale copy of the mod's manifest at the repo root is gone; the one in src/main/resources is the one the jar carries.",
+			"A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them.",
+			"Its settings file is found in the game's config folder however the game was started, not one relative to the folder it was launched from."
+		],
 		"1.2.8": [
 			"Water at the edge of a loaded chunk waits to turn to lava until the chunk beside it is loaded, instead of loading it on the spot.",
 			"Checking on the cleric's frame never loads the chunk it stands in, and the frame is built only once every chunk it stands across is loaded.",
