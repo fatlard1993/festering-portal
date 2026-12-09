@@ -4,6 +4,9 @@
 		"Each crying obsidian block in the frame buys another 64 blocks of radius, so how far it goes is up to you."
 	],
 	"versions": {
+		"1.2.11": [
+			"Packed ice bricks, brittle ice and snow bricks fester to magma, and the new calcite set to blackstone, keeping its slabs, stairs and pillars laid as they were."
+		],
 		"1.2.10": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
 		],
