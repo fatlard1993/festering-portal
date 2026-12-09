@@ -40,6 +40,9 @@ public class BlockTransformations {
         register(Blocks.DIORITE, Blocks.BASALT);
         register(Blocks.GRANITE, Blocks.BASALT);
         register(Blocks.CALCITE, Blocks.BASALT);
+        registerLogTransformation(Blocks.CALCITE_PILLAR, Blocks.POLISHED_BASALT); // as quartz pillars do
+        register(Blocks.POLISHED_CALCITE, Blocks.POLISHED_BLACKSTONE);
+        register(Blocks.POLISHED_CALCITE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICKS);
         register(Blocks.TUFF, Blocks.BASALT);
         register(Blocks.DRIPSTONE_BLOCK, Blocks.BASALT);
 
@@ -76,6 +79,10 @@ public class BlockTransformations {
         register(Blocks.ICE, Blocks.MAGMA_BLOCK);
         register(Blocks.PACKED_ICE, Blocks.MAGMA_BLOCK);
         register(Blocks.BLUE_ICE, Blocks.MAGMA_BLOCK);
+        register(Blocks.PACKED_ICE_BRICKS, Blocks.MAGMA_BLOCK);
+        register(Blocks.CHISELED_PACKED_ICE, Blocks.MAGMA_BLOCK);
+        register(Blocks.BRITTLE_ICE, Blocks.MAGMA_BLOCK);
+        register(Blocks.SNOW_BRICKS, Blocks.MAGMA_BLOCK);
         register(Blocks.SNOW_BLOCK, Blocks.MAGMA_BLOCK);
         register(Blocks.SNOW, Blocks.AIR);
         register(Blocks.POWDER_SNOW, Blocks.LAVA);
@@ -291,6 +298,9 @@ public class BlockTransformations {
         registerSlabTransformation(Blocks.POLISHED_DEEPSLATE_SLAB, Blocks.POLISHED_BLACKSTONE_SLAB);
         registerSlabTransformation(Blocks.DEEPSLATE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB);
         registerSlabTransformation(Blocks.DEEPSLATE_TILE_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB);
+        registerSlabTransformation(Blocks.CALCITE_SLAB, Blocks.BLACKSTONE_SLAB);
+        registerSlabTransformation(Blocks.POLISHED_CALCITE_SLAB, Blocks.POLISHED_BLACKSTONE_SLAB);
+        registerSlabTransformation(Blocks.POLISHED_CALCITE_BRICK_SLAB, Blocks.POLISHED_BLACKSTONE_BRICK_SLAB);
 
         // === STAIRS (preserve facing/half/shape) ===
         registerStairTransformation(Blocks.OAK_STAIRS, Blocks.CRIMSON_STAIRS);
@@ -320,6 +330,9 @@ public class BlockTransformations {
         registerStairTransformation(Blocks.POLISHED_DEEPSLATE_STAIRS, Blocks.POLISHED_BLACKSTONE_STAIRS);
         registerStairTransformation(Blocks.DEEPSLATE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS);
         registerStairTransformation(Blocks.DEEPSLATE_TILE_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS);
+        registerStairTransformation(Blocks.CALCITE_STAIRS, Blocks.BLACKSTONE_STAIRS);
+        registerStairTransformation(Blocks.POLISHED_CALCITE_STAIRS, Blocks.POLISHED_BLACKSTONE_STAIRS);
+        registerStairTransformation(Blocks.POLISHED_CALCITE_BRICK_STAIRS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS);
 
         // === WALLS ===
         register(Blocks.COBBLESTONE_WALL, Blocks.BLACKSTONE_WALL);
@@ -336,6 +349,9 @@ public class BlockTransformations {
         register(Blocks.POLISHED_DEEPSLATE_WALL, Blocks.POLISHED_BLACKSTONE_WALL);
         register(Blocks.DEEPSLATE_BRICK_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_WALL);
         register(Blocks.DEEPSLATE_TILE_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_WALL);
+        register(Blocks.CALCITE_WALL, Blocks.BLACKSTONE_WALL);
+        register(Blocks.POLISHED_CALCITE_WALL, Blocks.POLISHED_BLACKSTONE_WALL);
+        register(Blocks.POLISHED_CALCITE_BRICK_WALL, Blocks.POLISHED_BLACKSTONE_BRICK_WALL);
 
         // === FENCES ===
         register(Blocks.OAK_FENCE, Blocks.CRIMSON_FENCE);
