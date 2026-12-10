@@ -29,8 +29,12 @@
 		"java": ">=25",
 		"fabric-api": "${fabricApiVersion}"
 	},
+	"breaks": {
+		"pandorical": "<15.0.0"
+	},
 	"suggests": {
-		"village-quests-justfatlard": "*"
+		"village-quests-justfatlard": "*",
+		"pandorical": "*"
 	},
 	"custom": {
 		"modmenu": {

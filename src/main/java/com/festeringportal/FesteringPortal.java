@@ -38,6 +38,12 @@ public class FesteringPortal implements ModInitializer {
             });
         }
 
+        // Optional: the frame's sick hum is a sound only Pandorical clients have. Guarded class
+        // load: PortalHum names Pandorical types.
+        if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("pandorical")) {
+            com.festeringportal.integration.PortalHum.register();
+        }
+
         FesteringConfig.load();
 
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {

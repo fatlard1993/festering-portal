@@ -49,6 +49,21 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
+// Pandorical is a build-time requirement and a runtime option: integration/PortalHum names its
+// types directly, so javac needs the jar, while at runtime it is only reached behind isModLoaded.
+// The shared block lives in pandorical's own repo, because its absence is exactly what needs
+// reporting.
+def pandoricalDependency = file("../pandorical/gradle/dependent.gradle")
+if (!pandoricalDependency.exists()) {
+	throw new GradleException(
+		"${project.name} compiles against Pandorical's API, so the pandorical repo has to sit\n" +
+		"beside this one at ../pandorical:\n" +
+		"  git clone https://github.com/fatlard1993/pandorical ../pandorical\n" +
+		"  ./gradlew build -p ../pandorical\n" +
+		"Pandorical stays optional at runtime; this is a build-time dependency only.")
+}
+apply from: pandoricalDependency
+
 // Fabric tests these predicates against the loader's *normalized* game version,
 // not Mojang's id: 26.3-snapshot-10 is compared as 26.3-alpha.10. So a floor of
 // ">=26.3" is false on every 26.3 snapshot, and writing the obvious thing makes
