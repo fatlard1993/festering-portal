@@ -3,9 +3,10 @@
 		"Build a nether portal with crying obsidian and the overworld around it starts to rot: grass to netherrack, water to lava, trees to crimson stems, and mobs into their nether counterparts.",
 		"Each crying obsidian block in the frame buys another 64 blocks of radius, so how far it goes is up to you."
 	],
+	"group": "The world",
 	"versions": {
 		"1.2.12": [
-			"A festering portal's frame hums sick to players with pandorical, the portal's own hum lowered and wavering over a faint low ooze."
+			"A festering portal's frame hums sick to players with Pandorical, the portal's own hum lowered and wavering over a faint low ooze."
 		],
 		"1.2.11": [
 			"Packed ice bricks, brittle ice and snow bricks fester to magma, and the new calcite set to blackstone, keeping its slabs, stairs and pillars laid as they were."
@@ -17,10 +18,7 @@
 			"An arrival beside a festering portal still cooling down bursts another ready one in reach.",
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
 			"A cleric's half-built frame still waiting for its chunk is no longer forgotten when the server restarts.",
-			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults.",
-			"The stale copy of the mod's manifest at the repo root is gone; the one in src/main/resources is the one the jar carries.",
-			"A settings file that will not read is kept and copied aside to .bad, the mod running on its defaults, instead of being written over with them.",
-			"Its settings file is found in the game's config folder however the game was started, not one relative to the folder it was launched from."
+			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults."
 		],
 		"1.2.8": [
 			"Water at the edge of a loaded chunk waits to turn to lava until the chunk beside it is loaded, instead of loading it on the spot.",

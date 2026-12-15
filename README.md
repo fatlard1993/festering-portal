@@ -1,6 +1,13 @@
 # Festering Portal
 
-A Fabric mod that makes nether portals built with **Crying Obsidian** spread nether corruption to the surrounding overworld.
+Build a nether portal with crying obsidian and the overworld around it starts to rot.
+
+## Usage
+
+1. Build a nether portal frame using **Crying Obsidian** (regular obsidian corners are fine)
+2. Light the portal with Flint and Steel. Whoever lights it, standing within 8 blocks, earns **It Spreads**
+3. Watch as the nether corruption slowly spreads outward
+4. The more Crying Obsidian in the frame, the further the corruption will spread
 
 ## Features
 
@@ -8,16 +15,16 @@ A Fabric mod that makes nether portals built with **Crying Obsidian** spread net
 - **Organic Corruption Spread**: Corruption spreads slowly and organically, one block at a time, like grass spreading
 - **Scalable Radius**: Each Crying Obsidian block in the frame, corners included, adds 64 blocks to the maximum corruption radius (a minimum-size frame holds up to 14, for a 64-896 block radius; larger frames hold more)
 - **Block Transformations**: Over 200 block types transform into nether equivalents:
-  - Grass/Dirt → Netherrack/Soul Soil
-  - Stone → Basalt/Blackstone
-  - Surface water → Lava (with containment walls), except within 3 blocks of anything lava could set alight, which stays water
-  - Trees → Crimson/Warped stems
+  - Grass/Dirt to Netherrack/Soul Soil
+  - Stone to Basalt/Blackstone
+  - Surface water to Lava (with containment walls), except within 3 blocks of anything lava could set alight, which stays water
+  - Trees to Crimson/Warped stems
   - And many more...
 - **Mob Corruption**: Mobs standing on corrupted ground may transform:
-  - Pig → Zombified Piglin
-  - Villager → Zombie Villager
-  - Slime → Magma Cube
-  - Horse → Skeleton Horse
+  - Pig to Zombified Piglin
+  - Villager to Zombie Villager
+  - Slime to Magma Cube
+  - Horse to Skeleton Horse
 - **State-Preserving Swaps**: Every swap keeps the properties the old and new block share (facing, half, axis, lit, connections), so stairs, doors, torches and panes stay put
 - **Maturation System**: Nether blocks evolve over time - netherrack becomes nylium, magma blocks melt into lava
 - **Depth Limit**: Corruption only spreads near the surface (configurable depth)
@@ -32,18 +39,13 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 They are not being generous with the materials. Four stones and exactly one of them crying is the smallest festering portal there is, and they are still not going themselves.
 
-## Usage
+## For server owners
 
-1. Build a nether portal frame using **Crying Obsidian** (regular obsidian corners are fine)
-2. Light the portal with Flint and Steel. Whoever lights it, standing within 8 blocks, earns **It Spreads**
-3. Watch as the nether corruption slowly spreads outward
-4. The more Crying Obsidian in the frame, the further the corruption will spread
-
-## Configuration
+### Configuration
 
 Configuration options can be found in `config/festeringportal.json` (generated on first run):
 
-- `spreadIntervalTicks`: How often corruption spreads (default: 60 ticks = 3 seconds; 20 was the original default and proved far too fast in play)
+- `spreadIntervalTicks`: How often corruption spreads (default: 60 ticks = 3 seconds)
 - `radiusPerCryingObsidian`: Blocks of radius per crying obsidian (default: 64)
 - `maxDepthBelowSurface`: How deep below surface corruption can spread (default: 4)
 - `corruptMobs`: Enable/disable mob corruption (default: true)
@@ -51,14 +53,14 @@ Configuration options can be found in `config/festeringportal.json` (generated o
 - `transformWaterToLava`: Enable/disable turning water into contained lava (default: true)
 - `maxPortalsPerTick`: How many festering portals spread per cycle; the rest take turns (default: 10)
 
-## Installing
+### Installing
 
 Server-side only, and Pandorical is not needed: players connect with an unmodified client. Singleplayer works too.
 
-## Development
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
