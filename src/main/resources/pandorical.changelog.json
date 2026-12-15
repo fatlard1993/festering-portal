@@ -12,11 +12,10 @@
 			"Packed ice bricks, brittle ice and snow bricks fester to magma, and the new calcite set to blackstone, keeping its slabs, stairs and pillars laid as they were."
 		],
 		"1.2.10": [
-			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+			"Runs on Minecraft 26.4."
 		],
 		"1.2.9": [
 			"An arrival beside a festering portal still cooling down bursts another ready one in reach.",
-			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
 			"A cleric's half-built frame still waiting for its chunk is no longer forgotten when the server restarts.",
 			"A game stopped while saving its settings no longer leaves the file torn and read back as defaults."
 		],
@@ -25,16 +24,10 @@
 			"Checking on the cleric's frame never loads the chunk it stands in, and the frame is built only once every chunk it stands across is loaded.",
 			"A mod menu icon: a crying obsidian portal on grass gone to crimson nylium and netherrack around it, the netherrack creeping out into the field."
 		],
-		"1.2.7": [
-			"Describes itself in one short line of what it adds."
-		],
 		"1.2.6": [
 			"A festering portal in an unloaded chunk stays unloaded, instead of being dragged in every three seconds to check it still stands.",
 			"A portal that has corrupted everything in reach searches for new ground less and less often, not every three seconds forever.",
 			"The cleric's half-built frame goes up in the world it was promised in, and never in the next world opened."
-		],
-		"1.2.5": [
-			"Drop changelog notes for changes nothing in the game shows."
 		],
 		"1.2.3": [
 			"Lighting a frame with crying obsidian in it earns an advancement."
