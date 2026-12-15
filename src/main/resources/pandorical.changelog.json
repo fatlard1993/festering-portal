@@ -21,8 +21,7 @@
 		],
 		"1.2.8": [
 			"Water at the edge of a loaded chunk waits to turn to lava until the chunk beside it is loaded, instead of loading it on the spot.",
-			"Checking on the cleric's frame never loads the chunk it stands in, and the frame is built only once every chunk it stands across is loaded.",
-			"A mod menu icon: a crying obsidian portal on grass gone to crimson nylium and netherrack around it, the netherrack creeping out into the field."
+			"Checking on the cleric's frame never loads the chunk it stands in, and the frame is built only once every chunk it stands across is loaded."
 		],
 		"1.2.6": [
 			"A festering portal in an unloaded chunk stays unloaded, instead of being dragged in every three seconds to check it still stands.",
