@@ -26,7 +26,7 @@ Build a nether portal with crying obsidian and the overworld around it starts to
   - Slime to Magma Cube
   - Horse to Skeleton Horse
 - **State-Preserving Swaps**: Every swap keeps the properties the old and new block share (facing, half, axis, lit, connections), so stairs, doors, torches and panes stay put
-- **Maturation System**: Nether blocks evolve over time - netherrack becomes nylium, magma blocks melt into lava
+- **Maturation System**: Nether blocks evolve over time: netherrack becomes nylium, magma blocks melt into lava
 - **Depth Limit**: Corruption only spreads near the surface (configurable depth)
 - **Entity Trigger**: Entities arriving through a portal within 10 blocks of a festering portal trigger a burst of 5 corrupted blocks per crying obsidian (at most once every 5 seconds)
 - **Overworld Only**: Only portals lit in the overworld fester
