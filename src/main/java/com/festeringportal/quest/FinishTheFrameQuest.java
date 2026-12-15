@@ -53,7 +53,7 @@ public class FinishTheFrameQuest extends VillagerQuest {
 
 	@Override
 	public String getObjective() {
-		return "finish the cleric's frame " + this.heading + ", light it, and come back - "
+		return "finish the cleric's frame " + this.heading + ", light it, and come back: "
 			+ "the crying stone is the part they are frightened of";
 	}
 
