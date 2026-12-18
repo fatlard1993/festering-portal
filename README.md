@@ -4,6 +4,8 @@
 
 Build a nether portal with crying obsidian and the overworld around it starts to rot.
 
+![A lit crying obsidian portal in a field gone to netherrack, magma and nether wart, the green grass and trees beyond it not yet taken](screenshots/festering.jpg)
+
 ## Usage
 
 1. Build a nether portal frame using **Crying Obsidian** (regular obsidian corners are fine)
