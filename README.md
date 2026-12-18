@@ -13,7 +13,6 @@ Build a nether portal with crying obsidian and the overworld around it starts to
 
 ## Features
 
-- **Crying Obsidian Portals**: Build nether portal frames using Crying Obsidian instead of (or mixed with) regular Obsidian
 - **Organic Corruption Spread**: Corruption spreads slowly and organically, one block at a time, like grass spreading
 - **Scalable Radius**: Each Crying Obsidian block in the frame, corners included, adds 64 blocks to the maximum corruption radius (a minimum-size frame holds up to 14, for a 64-896 block radius; larger frames hold more)
 - **Block Transformations**: Over 200 block types transform into nether equivalents:
@@ -33,7 +32,7 @@ Build a nether portal with crying obsidian and the overworld around it starts to
 - **Entity Trigger**: Entities arriving through a portal within 10 blocks of a festering portal trigger a burst of 5 corrupted blocks per crying obsidian (at most once every 5 seconds)
 - **Overworld Only**: Only portals lit in the overworld fester
 
-## Learning It
+## Learning it
 
 Crying obsidian in a lit frame corrupts sixty-four blocks of overworld per stone. Nobody finds that out by accident, and nobody should find it out beside their own house.
 
@@ -57,7 +56,9 @@ Configuration options can be found in `config/festeringportal.json` (generated o
 
 ### Installing
 
-Server-side only, and Pandorical is not needed: players connect with an unmodified client. Singleplayer works too.
+Server-side only, with [Fabric API](https://modrinth.com/mod/fabric-api): players connect with an unmodified client. Singleplayer works too.
+
+[Pandorical](https://github.com/fatlard1993/pandorical) is not needed. Where the server has it, a player whose client has it too hears a festering portal's frame hum, sick and wavering, from 24 blocks off.
 
 ### Development
 
