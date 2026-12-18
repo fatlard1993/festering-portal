@@ -1,6 +1,6 @@
 # Festering Portal
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/festering-portal"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/festering-portal"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Build a nether portal with crying obsidian and the overworld around it starts to rot.
 
