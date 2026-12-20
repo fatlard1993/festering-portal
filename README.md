@@ -42,6 +42,10 @@ With [village-quests](https://github.com/fatlard1993/village-quests) installed, 
 
 They are not being generous with the materials. Four stones and exactly one of them crying is the smallest festering portal there is, and they are still not going themselves.
 
+## With Player Portals
+
+A [Player Portals](https://github.com/fatlard1993/player-portals) portal is never lit with fire, so it is signed up here by that mod as it opens: build one with crying obsidian in the frame and it festers like any other. What spreads is the far end's ground rather than always the nether: End around a portal to the End, and a desert creeping toward snow around one tied to an ice sheet. Its [festering page](https://github.com/fatlard1993/player-portals/blob/main/docs/festering.md) has the rest.
+
 ## For server owners
 
 ### Configuration
