@@ -3,8 +3,6 @@ package com.festeringportal.quest;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import justfatlard.village_quests.quest.VillagerQuest;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -16,8 +14,8 @@ import net.minecraft.world.level.block.Blocks;
  *
  * <p>Crying obsidian in a lit frame corrupts sixty-four blocks of overworld per
  * stone. Nobody discovers that by accident and nobody should discover it beside
- * their own house, so the frame stands a long way out, in a direction rather
- * than at a coordinate. Finding it is part of the errand.
+ * their own house, so the frame stands a long way out, in a direction and at a
+ * distance rather than at a coordinate. Finding it is part of the errand.
  *
  * <p>The materials come from the cleric because the amount matters: four stones
  * to finish it and exactly one of them crying, which is the smallest festering
@@ -32,6 +30,7 @@ public class FinishTheFrameQuest extends VillagerQuest {
 	private int siteZ;
 	private String heading = "out past the fields";
 	private boolean sited = false;
+	private boolean lit = false;
 
 	public FinishTheFrameQuest(String requesterName, UUID villagerUuid) {
 		super(VillagerQuest.QuestType.MYSTERY, requesterName, villagerUuid, 12);
@@ -53,7 +52,8 @@ public class FinishTheFrameQuest extends VillagerQuest {
 
 	@Override
 	public String getObjective() {
-		return "finish the cleric's frame " + this.heading + ", light it, and come back: "
+		if (this.lit) return "The frame is lit. Go back and tell " + this.requesterName + " what you saw";
+		return "finish the cleric's frame, about " + DISTANCE + " blocks " + this.heading + ", light it, and come back: "
 			+ "the crying stone is the part they are frightened of";
 	}
 
@@ -89,22 +89,19 @@ public class FinishTheFrameQuest extends VillagerQuest {
 		}
 	}
 
+	/** Asked while the player is out there with it: the cleric's own chunks do not reach that far. */
 	@Override
-	public boolean checkCompletion(ServerPlayer player) {
-		if (!this.sited) return false;
-		if (!(player.level() instanceof ServerLevel world)) return false;
-
-		// Before the heightmap read in interior(), which would load the site's chunk to answer.
-		if (!world.hasChunkAt(this.siteX, this.siteZ)) return false;
-		BlockPos interior = PortalSites.interior(world, this.siteX, this.siteZ);
-		if (!world.isLoaded(interior)) return false;
-
+	public boolean whileCarried(ServerPlayer player) {
+		if (this.lit || !this.sited) return false;
 		// Lit is the whole question. A finished frame that nobody dared strike is
 		// the cleric's own position, and they already have one of those.
-		for (int dy = -1; dy <= 3; dy++) {
-			if (world.getBlockState(interior.above(dy)).is(Blocks.NETHER_PORTAL)) return true;
-		}
-		return false;
+		this.lit = PortalSites.litBeside(player.level(), this.siteX, this.siteZ, player.blockPosition());
+		return this.lit;
+	}
+
+	@Override
+	public boolean checkCompletion(ServerPlayer player) {
+		return this.lit;
 	}
 
 	@Override

@@ -82,6 +82,8 @@ public final class PortalSites {
 	/** The half the cleric managed: one upright, the sill, and a start on the lintel. */
 	private static final int PLACED_BY_CLERIC = 6;
 
+	private static final int SEEN_FROM = 24;
+
 	public static void expect(MinecraftServer server, ResourceKey<Level> dimension, int x, int z) {
 		State state = state(server);
 		state.pending.add(new Site(dimension, x, z));
@@ -119,9 +121,10 @@ public final class PortalSites {
 		}
 	}
 
-	/** Where the portal will stand if somebody finishes it: the middle of the frame. */
-	public static BlockPos interior(ServerLevel world, int x, int z) {
-		int groundY = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-		return new BlockPos(x + 1, groundY + 2, z);
+	/** Whether a portal burns in the frame at this site, seen by somebody standing near it. */
+	public static boolean litBeside(ServerLevel world, int x, int z, BlockPos from) {
+		if (from.distSqr(new BlockPos(x, from.getY(), z)) > SEEN_FROM * SEEN_FROM) return false;
+		return BlockPos.betweenClosedStream(x, from.getY() - SEEN_FROM, z, x + 3, from.getY() + SEEN_FROM, z)
+			.anyMatch(at -> world.isLoaded(at) && world.getBlockState(at).is(Blocks.NETHER_PORTAL));
 	}
 }
