@@ -28,7 +28,7 @@ public class FinishTheFrameQuest extends VillagerQuest {
 
 	private int siteX;
 	private int siteZ;
-	private String heading = "out past the fields";
+	private String heading = "away from here";
 	private boolean sited = false;
 	private boolean lit = false;
 
@@ -40,21 +40,21 @@ public class FinishTheFrameQuest extends VillagerQuest {
 	public String getDescription() {
 		ThreadLocalRandom rng = ThreadLocalRandom.current();
 		String[] lines = {
-			this.requesterName + ": \"I built something " + this.heading + " and I have not been back to it. "
-				+ "It is a frame, and it is not finished, and I have decided I do not want to be the one who finishes it.\"",
-			this.requesterName + ": \"There is a doorway standing half-built " + this.heading + ". I carried every stone of it myself "
-				+ "and then I stopped. Here is what is left. I would like to know what it does, and I would like not to be there.\"",
-			this.requesterName + ": \"Something " + this.heading + " that I started and could not make myself end. "
-				+ "Take these. Finish it, light it, and come back and tell me exactly what you saw.\""
+			this.requesterName + ": \"I started building a portal about 150 blocks " + this.heading + ", but I got too scared to finish it. Would you do "
+				+ "it for me? I'll give you the last 4 blocks, and some flint and steel to light it.\"",
+			this.requesterName + ": \"There's a portal frame about 150 blocks " + this.heading + " with 4 blocks missing. I'll give you "
+				+ "the blocks and tell you which way it is. Would you finish it, light it, and tell me what happens?\"",
+			this.requesterName + ": \"I was building a portal about 150 blocks " + this.heading + ", and I stopped because one of the blocks is crying "
+				+ "obsidian, and I don't know what that does. Would you finish it and light it for me?\""
 		};
 		return lines[rng.nextInt(lines.length)];
 	}
 
 	@Override
 	public String getObjective() {
-		if (this.lit) return "The frame is lit. Go back and tell " + this.requesterName + " what you saw";
-		return "finish the cleric's frame, about " + DISTANCE + " blocks " + this.heading + ", light it, and come back: "
-			+ "the crying stone is the part they are frightened of";
+		if (this.lit) return "You lit the portal. Go back and tell " + this.requesterName + " what you saw";
+		return "finish the portal frame about " + DISTANCE + " blocks " + this.heading + ": put in the 3 obsidian and 1 crying "
+			+ "obsidian you were given, light it with the flint and steel, then tell the cleric";
 	}
 
 	@Override
