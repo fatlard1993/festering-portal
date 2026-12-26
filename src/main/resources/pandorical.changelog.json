@@ -5,6 +5,9 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.2.17": [
+			"The cleric's frame counts as finished once you light it, and they say how far off it is."
+		],
 		"1.2.12": [
 			"A festering portal's frame hums sick to players with Pandorical, the portal's own hum lowered and wavering over a faint low ooze."
 		],
