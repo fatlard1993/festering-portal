@@ -5,6 +5,9 @@
 	],
 	"group": "The world",
 	"versions": {
+		"1.2.19": [
+			"A festering portal at the edge of loaded land no longer holds up the server."
+		],
 		"1.2.18": [
 			"The cleric's portal quest says how many blocks to put in, and to light it."
 		],
