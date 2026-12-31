@@ -12,6 +12,7 @@
 			"com.festeringportal.gametest.ArrivalChecksEveryPortal",
 			"com.festeringportal.gametest.PendingFramesTest",
 			"com.festeringportal.gametest.DeepFreezeBlocksFester",
+			"com.festeringportal.gametest.SpreadWaitsForNoLand",
 			"com.festeringportal.gametest.Showcase"
 		]
 	},

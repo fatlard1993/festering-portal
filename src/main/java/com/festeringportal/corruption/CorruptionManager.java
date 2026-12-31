@@ -3,6 +3,7 @@ package com.festeringportal.corruption;
 import com.festeringportal.FesteringPortal;
 import com.festeringportal.config.FesteringConfig;
 import com.festeringportal.data.FesteringPortalState;
+import com.festeringportal.util.Land;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -55,7 +56,7 @@ public class CorruptionManager {
             int idx = (portalRotationIndex + i) % portals.size();
             FesteringPortalState.FesteringPortalData portal = portals.get(idx);
 
-            if (!world.hasChunkAt(portal.center)) {
+            if (!Land.here(world, portal.center)) {
                 continue;
             }
 
@@ -88,7 +89,7 @@ public class CorruptionManager {
             for (int dy = -2; dy <= 2; dy++) {
                 for (int dz = -2; dz <= 2; dz++) {
                     BlockPos checkPos = center.offset(dx, dy, dz);
-                    if (!world.hasChunkAt(checkPos)) {
+                    if (!Land.here(world, checkPos)) {
                         unseen = true;
                         continue;
                     }

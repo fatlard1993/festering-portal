@@ -1,5 +1,6 @@
 package com.festeringportal.quest;
 
+import com.festeringportal.util.Land;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
@@ -102,8 +103,8 @@ public final class PortalSites {
 
 		boolean built = state.pending.removeIf(site -> {
 			if (!site.dimension().equals(world.dimension())) return false;
-			// The whole footprint, which can straddle a chunk edge: three blocks east of the corner.
-			if (!world.hasChunksAt(site.x(), site.z(), site.x() + 3, site.z())) return false;
+			// The whole footprint, three blocks east of the corner, and what stands beside it, which placing a block reads.
+			if (!Land.here(world, site.x() - 1, site.z() - 1, site.x() + 4, site.z() + 1)) return false;
 
 			build(world, site.x(), site.z());
 			return true;
@@ -125,6 +126,6 @@ public final class PortalSites {
 	public static boolean litBeside(ServerLevel world, int x, int z, BlockPos from) {
 		if (from.distSqr(new BlockPos(x, from.getY(), z)) > SEEN_FROM * SEEN_FROM) return false;
 		return BlockPos.betweenClosedStream(x, from.getY() - SEEN_FROM, z, x + 3, from.getY() + SEEN_FROM, z)
-			.anyMatch(at -> world.isLoaded(at) && world.getBlockState(at).is(Blocks.NETHER_PORTAL));
+			.anyMatch(at -> Land.here(world, at) && world.getBlockState(at).is(Blocks.NETHER_PORTAL));
 	}
 }

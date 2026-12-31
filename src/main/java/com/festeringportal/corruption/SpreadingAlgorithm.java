@@ -3,6 +3,7 @@ package com.festeringportal.corruption;
 import com.festeringportal.FesteringPortal;
 import com.festeringportal.config.FesteringConfig;
 import com.festeringportal.data.FesteringPortalState;
+import com.festeringportal.util.Land;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -99,7 +100,7 @@ public class SpreadingAlgorithm {
                     continue;
                 }
 
-                if (!world.hasChunkAt(targetPos)) {
+                if (!Land.around(world, targetPos, 1)) {
                     continue;
                 }
 
@@ -192,7 +193,7 @@ public class SpreadingAlgorithm {
                 BlockPos targetPos = spreadSource.relative(direction);
 
                 if (!portal.isWithinMaxRadius(targetPos)) continue;
-                if (!world.hasChunkAt(targetPos)) continue;
+                if (!Land.around(world, targetPos, 1)) continue;
                 if (!isWithinDepthLimit(world, targetPos)) continue;
 
                 BlockState targetState = world.getBlockState(targetPos);
@@ -295,7 +296,7 @@ public class SpreadingAlgorithm {
 
             BlockPos pos = portal.center.offset(dx, dy, dz);
 
-            if (!world.hasChunkAt(pos)) continue;
+            if (!Land.around(world, pos, 1)) continue;
             if (!portal.isWithinMaxRadius(pos)) continue;
 
             BlockState currentState = world.getBlockState(pos);
@@ -395,7 +396,7 @@ public class SpreadingAlgorithm {
             }
 
             // If chunk not loaded, assume it might be spreadable
-            if (!world.hasChunkAt(neighbor)) {
+            if (!Land.here(world, neighbor)) {
                 return false;
             }
 
@@ -420,7 +421,7 @@ public class SpreadingAlgorithm {
 
         // The pool's walls and the fire check reach past the water's own chunk; at a chunk edge
         // that would drag the neighbour in on the tick thread. It stays water until both are here.
-        if (!world.hasChunksAt(waterPos.offset(-LAVA_REACH, 0, -LAVA_REACH), waterPos.offset(LAVA_REACH, 0, LAVA_REACH))) {
+        if (!Land.around(world, waterPos, LAVA_REACH)) {
             return false;
         }
 
@@ -541,7 +542,7 @@ public class SpreadingAlgorithm {
             double distSq = current.distSqr(portalCenter);
             if (distSq > (double) maxRadius * maxRadius) continue;
 
-            if (!world.hasChunkAt(current)) continue;
+            if (!Land.here(world, current)) continue;
 
             BlockState state = world.getBlockState(current);
 
@@ -580,7 +581,7 @@ public class SpreadingAlgorithm {
             double distSq = neighbor.distSqr(portalCenter);
             if (distSq > (double) maxRadius * maxRadius) continue;
 
-            if (!world.hasChunkAt(neighbor)) continue;
+            if (!Land.here(world, neighbor)) continue;
             BlockState state = world.getBlockState(neighbor);
             if (!BlockTransformations.isImmune(state) && BlockTransformations.canTransform(state)) {
                 return true;

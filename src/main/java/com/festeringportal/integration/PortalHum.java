@@ -2,6 +2,7 @@ package com.festeringportal.integration;
 
 import com.festeringportal.FesteringPortal;
 import com.festeringportal.data.FesteringPortalState;
+import com.festeringportal.util.Land;
 import justfatlard.pandorical.api.PandoricalApi;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
@@ -65,7 +66,7 @@ public final class PortalHum {
 	}
 
 	private static void hum(ServerLevel level, BlockPos center) {
-		if (!level.hasChunkAt(center)) return;
+		if (!Land.here(level, center)) return;
 		double x = center.getX() + 0.5, y = center.getY() + 0.5, z = center.getZ() + 0.5;
 		ClientboundSoundPacket packet = null;
 		for (ServerPlayer player : level.players()) {
